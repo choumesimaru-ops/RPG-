@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>トーテムの森</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="game-header">
+        <h1>トーテムの森</h1>
+        <div class="status" aria-label="プレイヤーの状態">
+          <span>勇者</span>
+          <span>HP <strong id="header-hp">30</strong></span>
+        </div>
+      </header>
+
+      <section class="game-frame" aria-label="ゲーム画面">
+        <canvas id="game" width="768" height="512">
+          このゲームはCanvasに対応したブラウザで表示できます。
+        </canvas>
+
+        <div id="battle" class="battle hidden" role="dialog" aria-modal="true">
+          <div class="battle-stage">
+            <div id="fighters" class="fighters">
+              <div class="fighter player-fighter">
+                <div class="pixel-sprite hero-battle" aria-label="勇者"></div>
+                <div class="battle-name">勇者 <span id="player-hp">30/30</span></div>
+              </div>
+
+              <div class="fighter enemy-fighter">
+                <div id="enemy-sprite" class="pixel-sprite slime-battle" aria-label="森スライム"></div>
+                <div class="battle-name"><span id="enemy-name">森スライム</span> <span id="enemy-hp">18/18</span></div>
+              </div>
+            </div>
+
+            <div id="dodging" class="dodging hidden">
+              <canvas id="bullet-arena" width="560" height="220" aria-label="弾避けエリア"></canvas>
+              <div class="dodging-label">弾をよけて！ <span id="dodge-time"></span></div>
+            </div>
+          </div>
+
+          <div class="battle-log" id="battle-log" aria-live="polite">
+            森スライムが現れた！
+          </div>
+
+          <div class="battle-actions">
+            <button id="attack" type="button">こうげき</button>
+            <button id="heal" type="button">かいふく</button>
+            <button id="run" type="button">にげる</button>
+          </div>
+        </div>
+
+        <div id="message" class="message hidden"></div>
+      </section>
+
+      <footer class="controls">
+        <span><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> 移動</span>
+        <span>またはマップをクリック</span>
+      </footer>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>
